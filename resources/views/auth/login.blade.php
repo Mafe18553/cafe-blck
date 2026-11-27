@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Iniciar sesión | Café BLCK CO</title>
 
     <style>
@@ -77,6 +78,25 @@
             border-color: #d6a66a;
         }
 
+        .remember {
+            margin-bottom: 20px;
+            color: #e6d8ca;
+            font-size: 14px;
+        }
+
+        .remember label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: auto;
+            margin: 0;
+            accent-color: #b9824b;
+        }
+
         button {
             width: 100%;
             padding: 14px;
@@ -128,11 +148,12 @@
             </div>
         @endif
 
-        <form action="{{ route('login') }}" method="POST">
+        <form action="{{ route('login.store') }}" method="POST">
             @csrf
 
             <div class="form-group">
                 <label for="email">Correo electrónico</label>
+
                 <input
                     type="email"
                     id="email"
@@ -145,6 +166,7 @@
 
             <div class="form-group">
                 <label for="password">Contraseña</label>
+
                 <input
                     type="password"
                     id="password"
@@ -154,7 +176,19 @@
                 >
             </div>
 
+            <div class="remember">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="recordar"
+                        value="1"
+                    >
+                    Mantener sesión iniciada
+                </label>
+            </div>
+
             <button type="submit">Ingresar</button>
+
         </form>
 
         <div class="footer">

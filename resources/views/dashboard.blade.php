@@ -125,9 +125,20 @@
     <main>
 
         <section class="welcome">
-            <h2>¡Bienvenido al panel principal!</h2>
-            <p>Desde aquí podrás gestionar las actividades de Café BLCK CO.</p>
-        </section>
+    <h2>¡Bienvenido al panel principal!</h2>
+
+    <p>
+        Hola,
+        <strong>{{ auth()->user()->name }}</strong>
+    </p>
+
+    <p>
+        Rol:
+        <strong>{{ auth()->user()->role->nombre }}</strong>
+    </p>
+
+    <p>Desde aquí podrás gestionar las actividades de Café BLCK CO.</p>
+</section>
 
         <section class="modules">
 
